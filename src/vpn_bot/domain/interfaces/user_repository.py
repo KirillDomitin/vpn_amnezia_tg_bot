@@ -1,0 +1,19 @@
+from typing import Protocol
+
+from vpn_bot.domain.entities.user import User
+
+
+class UserRepository(Protocol):
+    """Интерфейс репозитория пользователей."""
+
+    async def get_by_telegram_id(self, telegram_id: int) -> User | None: ...
+
+    async def get_by_id(self, user_id: int) -> User | None: ...
+
+    async def get_all_active(self) -> list[User]: ...
+
+    async def create(self, telegram_id: int, username: str | None) -> User: ...
+
+    async def deactivate(self, user_id: int) -> None: ...
+
+    async def activate(self, user_id: int) -> None: ...
